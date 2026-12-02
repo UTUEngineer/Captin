@@ -62,10 +62,38 @@ class HomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 HomeActionButton(
+                  icon: Icons.sports_soccer_rounded,
+                  label: '2-Team Skill Playground & Weekly Export',
+                  subtitle: 'Split Home & Away pitches, click skills, live overalls & weekly PDF/CSV export',
+                  onTap: () => context.push(AppRoutes.dualPlayground),
+                ),
+                const SizedBox(height: 16),
+                HomeActionButton(
+                  icon: Icons.leaderboard_outlined,
+                  label: 'Player Stats & Overall Results',
+                  subtitle: 'Manual stats for all players, match results & squad totals',
+                  onTap: () => context.push(AppRoutes.playerStats),
+                ),
+                const SizedBox(height: 16),
+                HomeActionButton(
+                  icon: Icons.dashboard_customize_outlined,
+                  label: 'Skills Board & Feature Counter',
+                  subtitle: 'Add skills to the board and count features for any player',
+                  onTap: () => context.push(AppRoutes.skillsBoard),
+                ),
+                const SizedBox(height: 16),
+                HomeActionButton(
                   icon: Icons.analytics_outlined,
                   label: 'Analyze Match Video',
                   subtitle: 'Upload or link a clip for player tracking',
                   onTap: () => context.push(AppRoutes.analyzeVideo),
+                ),
+                const SizedBox(height: 16),
+                HomeActionButton(
+                  icon: Icons.draw_rounded,
+                  label: 'Live Video Telestration & Tagging',
+                  subtitle: 'Draw arrows, spotlights & tag players (+1 skill) directly on video',
+                  onTap: () => context.push(AppRoutes.videoTelestration),
                 ),
                 const SizedBox(height: 16),
                 HomeActionButton(

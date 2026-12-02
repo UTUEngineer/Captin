@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:captain/features/player_stats/presentation/widgets/board_3d_live_stats_hud.dart';
 import 'package:captain/features/tactical_board/application/tactic_playback.dart';
 import 'package:captain/features/tactical_board/application/tactical_board_notifier.dart';
 import 'package:captain/features/tactical_board/domain/arrow.dart';
@@ -41,6 +42,7 @@ class _Board3DViewState extends ConsumerState<Board3DView> {
   three.OrbitControls? _controls;
   Uint8List? _modelBytes;
   bool _ready = false;
+  bool _showLiveStatsHud = true;
   Board3DCamera _camera = Board3DCamera.broadcast;
 
   final Map<String, _Footballer> _players = {};
@@ -383,6 +385,7 @@ class _Board3DViewState extends ConsumerState<Board3DView> {
         Positioned.fill(child: _three.build()),
         if (!_ready)
           const Center(child: CircularProgressIndicator()),
+        if (_showLiveStatsHud) const Board3DLiveStatsHud(),
         Positioned(
           top: 12,
           right: 12,
@@ -413,6 +416,20 @@ class _Board3DViewState extends ConsumerState<Board3DView> {
                         _applyCamera(mode);
                       },
                     ),
+                  IconButton(
+                    tooltip: _showLiveStatsHud
+                        ? 'Hide Live Skills HUD'
+                        : 'Show Live Skills HUD',
+                    isSelected: _showLiveStatsHud,
+                    color: Colors.white70,
+                    selectedIcon: const Icon(
+                      Icons.leaderboard_rounded,
+                      color: Color(0xFF10B981),
+                    ),
+                    icon: const Icon(Icons.leaderboard_outlined),
+                    onPressed: () =>
+                        setState(() => _showLiveStatsHud = !_showLiveStatsHud),
+                  ),
                 ],
               ),
             ),

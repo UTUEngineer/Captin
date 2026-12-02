@@ -2,6 +2,7 @@ import 'package:captain/features/leagues/presentation/league_detail_screen.dart'
 import 'package:captain/features/leagues/presentation/leagues_screen.dart';
 import 'package:captain/features/leagues/domain/league.dart';
 import 'package:captain/features/export/presentation/export_hub_screen.dart';
+import 'package:captain/features/player_stats/presentation/player_stats_screen.dart';
 import 'package:captain/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:captain/features/formations/domain/tactic_board_template.dart';
 
@@ -22,6 +23,7 @@ import 'package:captain/features/timeline/presentation/timeline_screen.dart';
 import 'package:captain/features/video_analysis/domain/video_processing_args.dart';
 
 import 'package:captain/features/video_analysis/presentation/analyze_video_screen.dart';
+import 'package:captain/features/video_analysis/presentation/live_video_telestration_screen.dart';
 
 import 'package:captain/features/video_analysis/presentation/video_analysis_result_screen.dart';
 
@@ -94,6 +96,14 @@ abstract final class AppRoutes {
   static const leagues = '/leagues';
 
   static const onboarding = '/onboarding';
+
+  static const playerStats = '/player-stats';
+
+  static const skillsBoard = '/skills-board';
+
+  static const dualPlayground = '/dual-playground';
+
+  static const videoTelestration = '/video-telestration';
 
   static String scoutingReportForVideo(String videoId) =>
       '/scouting-report?videoId=$videoId';
@@ -243,6 +253,8 @@ final GoRouter appRouter = GoRouter(
 
         initialTemplate: state.extra as TacticBoardTemplate?,
 
+        initialShow3D: state.uri.queryParameters['view'] == '3d',
+
       ),
 
     ),
@@ -367,6 +379,26 @@ final GoRouter appRouter = GoRouter(
 
       ],
 
+    ),
+
+    GoRoute(
+      path: AppRoutes.dualPlayground,
+      builder: (context, state) => const PlayerStatsScreen(initialTabIndex: 0),
+    ),
+
+    GoRoute(
+      path: AppRoutes.playerStats,
+      builder: (context, state) => const PlayerStatsScreen(initialTabIndex: 1),
+    ),
+
+    GoRoute(
+      path: AppRoutes.skillsBoard,
+      builder: (context, state) => const PlayerStatsScreen(initialTabIndex: 3),
+    ),
+
+    GoRoute(
+      path: AppRoutes.videoTelestration,
+      builder: (context, state) => const LiveVideoTelestrationScreen(),
     ),
 
   ],

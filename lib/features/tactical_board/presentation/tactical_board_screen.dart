@@ -35,9 +35,11 @@ class TacticalBoardScreen extends ConsumerStatefulWidget {
   const TacticalBoardScreen({
     super.key,
     this.initialTemplate,
+    this.initialShow3D = false,
   });
 
   final TacticBoardTemplate? initialTemplate;
+  final bool initialShow3D;
 
   @override
   ConsumerState<TacticalBoardScreen> createState() =>
@@ -80,6 +82,7 @@ class _TacticalBoardScreenState extends ConsumerState<TacticalBoardScreen> {
   @override
   void initState() {
     super.initState();
+    _show3D = widget.initialShow3D;
     final template = widget.initialTemplate;
     if (template != null) {
       _savedTemplateId = template.isPreset ? null : template.id;
